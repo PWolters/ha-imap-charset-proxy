@@ -1,0 +1,27 @@
+name: IMAP Charset-Strip Proxy
+version: "1.0.0"
+slug: imap_charset_proxy
+description: >-
+  Entfernt das CHARSET-Token aus IMAP-SEARCH-Kommandos, damit der Tobit
+  David.fx Mail Access Server wieder Treffer liefert. Paperless-ngx verbindet
+  sich mit diesem Proxy statt direkt mit David.
+url: "https://github.com/PWolters/ha-imap-charset-proxy"
+arch:
+  - amd64
+  - aarch64
+  - armv7
+  - armhf
+  - i386
+init: false
+ports:
+  "1143/tcp": 1143
+ports_description:
+  "1143/tcp": IMAP-Proxy-Port – hier verbindet sich Paperless
+options:
+  upstream_host: "192.168.93.1"
+  upstream_port: 143
+  log_rewrites: true
+schema:
+  upstream_host: str
+  upstream_port: port
+  log_rewrites: bool
